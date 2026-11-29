@@ -4,9 +4,11 @@ Aquí van las sondas, el pool de conexiones a PostgreSQL, la validación de lo
 que llega, el registro y la traducción de errores a códigos HTTP. La lógica
 del juego vive en partidas.py (transacciones) y reglas.py (funciones puras).
 """
+import asyncio
 import logging
 import os
 import socket
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from time import perf_counter
 from typing import Annotated
@@ -48,12 +50,23 @@ pool = ConnectionPool(
     check=ConnectionPool.check_connection,
 )
 
+# La sonda de disponibilidad tiene su propia conexión y su propio hilo. Con el
+# pool del juego y los hilos de las rutas, un procesador saturado tardaba en
+# contestarla aunque la BD estuviera bien, y Kubernetes lo sacaba del Service
+# justo cuando más falta hacía. Así la sonda responde lo que debe ("¿hay BD y
+# esquema?") y no "¿hay una conexión libre?"
+pool_sondas = ConnectionPool(CONNINFO, min_size=1, max_size=1, timeout=1, open=False,
+                             check=ConnectionPool.check_connection)
+hilo_sondas = ThreadPoolExecutor(max_workers=1, thread_name_prefix="sonda")
+
 
 @asynccontextmanager
 async def ciclo_de_vida(app: FastAPI):
     # Arranca aunque la BD no responda (evita fallas en cascada)
     pool.open(wait=False)
+    pool_sondas.open(wait=False)
     yield
+    pool_sondas.close()
     pool.close()
 
 
@@ -160,21 +173,29 @@ def clave_reutilizada(solicitud: Request, error: partidas.ClaveReutilizada):
 
 # ---------------- Rutas ----------------
 
+# Las sondas son async: se atienden en el bucle de eventos y no esperan turno
+# detrás de las solicitudes del juego, que ocupan los hilos. Síncronas, con el
+# procesador saturado tardaban más de 1 s y Kubernetes concluía que el pod
+# estaba muerto (vida) o no disponible (disponibilidad) cuando solo estaba ocupado
 @app.get("/salud")
-def salud():
+async def salud():
     """Vida: no revisa la BD."""
     return {"pod": POD}
 
 
+def _revisar_bd():
+    with pool_sondas.connection(timeout=1) as conexion:
+        conexion.execute("SELECT 1 FROM partidas LIMIT 1")
+
+
 @app.get("/listo")
-def listo(respuesta: Response):
+async def listo(respuesta: Response):
     """Disponibilidad: revisa que la BD responda y que el esquema exista.
 
     Sin la tabla, cada operación fallaría; mejor no recibir tráfico.
     """
     try:
-        with pool.connection(timeout=1) as conexion:
-            conexion.execute("SELECT 1 FROM partidas LIMIT 1")
+        await asyncio.get_running_loop().run_in_executor(hilo_sondas, _revisar_bd)
         return {"listo": True, "pod": POD}
     except Exception as error:
         respuesta.status_code = 503

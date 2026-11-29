@@ -15,5 +15,24 @@ pyproject.toml
 uv.lock
 .pytest_cache/
 
-# Salida de las corridas: pesa varios MB por corrida, no se sube
-resultados/
+# Salida de las corridas. Se suben los resúmenes y las verificaciones de cada corrida
+# (pocos KB); lo crudo (k6.csv.gz, claves.jsonl.gz, bd/ y registros) pesa varios MB
+# por corrida y se entrega aparte
+/resultados/**/*
+!/resultados/**/
+!/resultados/**/parametros.txt
+!/resultados/**/condiciones.txt
+!/resultados/**/resumen.txt
+!/resultados/**/resumen.json
+!/resultados/**/verificacion.csv
+!/resultados/**/verificacion_detalle.csv
+!/resultados/**/cpu.csv
+!/resultados/**/recursos.csv
+!/resultados/**/pods.csv
+!/resultados/**/fallos.csv
+!/resultados/**/temperatura.csv
+!/resultados/campana.log
+# Lo que produce scripts/analizar.py: CSV de resultados, tablas y gráficas
+!/resultados/analisis/*.csv
+!/resultados/analisis/*.md
+!/resultados/analisis/*.png

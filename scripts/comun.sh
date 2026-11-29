@@ -144,6 +144,12 @@ manifiesto_de() {
 # Imagen del primer contenedor declarada en un manifiesto
 imagen_de() { grep -m1 -o 'image: [^ ]*' "$1" | cut -d' ' -f2; }
 
+# Reinicios acumulados del contenedor de cada pod de la API y del procesador ("pod N" por línea)
+reinicios_pods() {
+  k get pods -l 'app in (api,procesador)' \
+    -o jsonpath='{range .items[*]}{.metadata.name} {.status.containerStatuses[0].restartCount}{"\n"}{end}'
+}
+
 # Imagen y recursos del Deployment vivo (lo que de verdad corre, no el archivo)
 imagen_viva() { k get deploy "$1" -o jsonpath='{.spec.template.spec.containers[0].image}'; }
 recursos_vivos() {

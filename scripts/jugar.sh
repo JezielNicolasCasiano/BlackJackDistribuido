@@ -104,6 +104,7 @@ if [ "$commit" != desconocido ] && ! git -C "$RAIZ" diff --quiet HEAD -- 2>/dev/
   echo "api_keepalive: $(k exec deploy/api -- printenv API_KEEPALIVE 2>/dev/null || echo desconocido)"
   echo "imagen_k6: $K6_IMAGEN"
 } > "$dir/parametros.txt"
+reinicios_antes=$(reinicios_pods 2>/dev/null || true)
 
 # ---- Procesos de fondo: todos entran a pids para limpiarlos al salir ----
 pids=()
@@ -205,6 +206,16 @@ fi
 if [ -n "$fallo_pid" ]; then wait "$fallo_pid" 2>/dev/null || true; fi
 if [ -n "$cpu_pid" ]; then wait "$cpu_pid" 2>/dev/null || true; fi
 detener; trap - EXIT
+# Reinicios de contenedores durante la corrida, solo en pods que ya existían al
+# empezar: un pod eliminado a propósito se reemplaza por otro y no cuenta aquí.
+# Un reinicio delata que una sonda de vida mató a un contenedor o que se quedó
+# sin memoria, y eso contamina la medición aunque la corrida termine
+reinicios=$(awk 'NR == FNR {antes[$1] = $2; next}
+                 ($1 in antes) && $2 > antes[$1] {split($1, p, "-"); n[p[1]] += $2 - antes[$1]}
+                 END {printf "api=%d procesador=%d", n["api"], n["procesador"]}' \
+            <(echo "$reinicios_antes") <(reinicios_pods 2>/dev/null || true))
+echo "reinicios: $reinicios" >> "$dir/parametros.txt"
+[ "$reinicios" = "api=0 procesador=0" ] || msg "AVISO: se reiniciaron contenedores durante la corrida ($reinicios)"
 # Los errores de resumir_cpu.py se muestran; sin lectura final avisa y no falla
 python3 "$RAIZ/scripts/resumir_cpu.py" "$dir" | tee -a "$dir/resumen.txt" \
   || msg "AVISO: resumir_cpu.py falló; revisa cpu_contadores.csv"

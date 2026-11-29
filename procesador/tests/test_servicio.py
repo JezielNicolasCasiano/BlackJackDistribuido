@@ -19,6 +19,24 @@ def test_salud_no_revisa_la_bd(cliente, procesador, monkeypatch):
     assert (r.status_code, r.json()) == (200, {"pod": procesador.POD})
 
 
+def test_sondas_no_usan_los_hilos_de_las_rutas(procesador):
+    """Async: no esperan turno detrás de las solicitudes del juego."""
+    import inspect
+    assert inspect.iscoroutinefunction(procesador.salud)
+    assert inspect.iscoroutinefunction(procesador.listo)
+
+
+def test_listo_con_el_pool_del_juego_agotado(cliente, pool, procesador):
+    """La sonda usa su propia conexión: un procesador con todas sus conexiones
+    ocupadas sigue disponible si la BD y el esquema están bien."""
+    ocupadas = [pool.getconn() for _ in range(pool.max_size)]
+    try:
+        assert cliente.get("/listo").status_code == 200
+    finally:
+        for c in ocupadas:
+            pool.putconn(c)
+
+
 def test_quien_reporta_el_pod_y_el_modo(cliente, procesador):
     assert cliente.get("/quien").json() == {"pod": procesador.POD, "idempotencia": "on"}
 

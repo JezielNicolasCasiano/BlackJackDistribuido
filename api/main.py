@@ -146,13 +146,17 @@ def solicitud_invalida(solicitud: Request, error: RequestValidationError):
         "error": "solicitud inválida", "pod": POD, "detalle": jsonable_encoder(error.errors())})
 
 
+# Las sondas son async: se atienden en el bucle de eventos y no esperan turno
+# detrás de las solicitudes, que ocupan los hilos esperando al procesador. Con
+# 200 VUs, síncronas tardaban más de 1 s, la sonda de vida fallaba y Kubernetes
+# reiniciaba la API una y otra vez aunque solo estaba ocupada
 @app.get("/salud")
-def salud():
+async def salud():
     return {"pod": POD}
 
 
 @app.get("/listo")
-def listo():
+async def listo():
     return {"listo": True, "pod": POD, "keepalive": KEEPALIVE}
 
 

@@ -159,6 +159,13 @@ def test_registro_ignora_sondas(api, caplog):
     assert caplog.messages == []
 
 
+def test_sondas_son_async(modulo):
+    """No esperan turno detrás de las solicitudes que esperan al procesador."""
+    import inspect
+    assert inspect.iscoroutinefunction(modulo.salud)
+    assert inspect.iscoroutinefunction(modulo.listo)
+
+
 def test_quien_exitoso(api, modulo):
     cliente, _, fijar = api
     fijar(lambda s: httpx.Response(200, json={"pod": "proc-1"}))
