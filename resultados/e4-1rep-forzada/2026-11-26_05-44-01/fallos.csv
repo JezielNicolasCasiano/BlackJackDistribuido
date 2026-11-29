@@ -1,0 +1,2 @@
+marca_fallo,objetivo,modo,pods_afectados,replicas,segundos_hasta_listo,segundos_hasta_bd
+2026-11-26T05:45:22.640-06:00,procesador,forzada,procesador-7576864856-tw9lf,1,9.02,

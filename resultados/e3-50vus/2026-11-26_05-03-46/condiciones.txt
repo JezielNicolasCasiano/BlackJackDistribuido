@@ -1,0 +1,27 @@
+fecha: 2026-11-26T05:03:49.492-06:00
+cpu: 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz (8 núcleos)
+ram_total: 38 GB
+kernel: 7.3.5-arch1-1
+temperatura_cpu_c: 42.0
+carga_1min: 2.05
+turbo: apagado
+frecuencia_max_mhz: 2400
+frecuencia_min_mhz: 2400
+perfil_energia: balanced
+docker: 29.10.0
+minikube: v1.38.1
+kubectl_cliente: v1.37.2
+kubernetes_servidor: v1.35.1
+k6: grafana/k6:2.4.0
+imagenes: blackjack-api:0.9 blackjack-procesador:0.9 postgres:16.16 
+replicas_procesador: 2
+recursos_api: requests cpu=250m memoria=128Mi; limits cpu=500m memoria=256Mi
+recursos_procesador: requests cpu=100m memoria=128Mi; limits cpu=100m memoria=256Mi
+configmap: {"API_KEEPALIVE":"false","DB_HOST":"postgres","DB_PORT":"5432","IDEMPOTENCIA":"on","POOL_SIZE":"10","POOL_TIMEOUT_S":"3","PROCESADOR_TIMEOUT_S":"5","PROCESADOR_URL":"http://procesador:8000"}
+procesos_con_mas_cpu:
+  10.1 uvicorn
+   8.4 dockerd
+   6.3 uvicorn
+   5.7 uvicorn
+   3.3 jetbrains-toolb
+avisos: sí

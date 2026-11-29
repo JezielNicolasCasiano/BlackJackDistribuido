@@ -1,0 +1,4 @@
+pod,segundos,cpu_milicores,periodos_frenados_pct
+api-c9ff8f65b-wx7vl,60.3,99,0.0
+postgres-0,60.3,35,0.0
+procesador-5fc79cb658-b56fn,60.3,99,97.0

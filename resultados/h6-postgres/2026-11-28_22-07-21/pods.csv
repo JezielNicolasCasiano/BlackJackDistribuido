@@ -1,0 +1,14 @@
+marca_tiempo,pod,fase,listo,en_eliminacion
+2026-11-28T22:07:27.083-06:00,api-c9ff8f65b-wx7vl,Running,True,no
+2026-11-28T22:07:27.084-06:00,esquema-pjphh,Succeeded,False,no
+2026-11-28T22:07:27.086-06:00,postgres-0,Running,True,no
+2026-11-28T22:07:27.087-06:00,procesador-5d5b98f787-fwjq2,Running,True,no
+2026-11-28T22:07:27.089-06:00,procesador-5d5b98f787-ltkm7,Running,True,no
+2026-11-28T22:07:27.090-06:00,procesador-5d5b98f787-mv4jn,Running,True,no
+2026-11-28T22:08:42.848-06:00,postgres-0,Running,True,sí
+2026-11-28T22:08:42.852-06:00,postgres-0,Running,True,sí
+2026-11-28T22:08:42.867-06:00,postgres-0,Pending,False,no
+2026-11-28T22:08:42.875-06:00,postgres-0,Pending,False,no
+2026-11-28T22:08:42.889-06:00,postgres-0,Pending,False,no
+2026-11-28T22:08:43.867-06:00,postgres-0,Running,False,no
+2026-11-28T22:08:43.927-06:00,postgres-0,Running,True,no

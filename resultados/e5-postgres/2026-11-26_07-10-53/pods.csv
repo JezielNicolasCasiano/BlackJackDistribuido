@@ -1,0 +1,7 @@
+marca_tiempo,pod,fase,listo,en_eliminacion
+2026-11-26T07:10:59.113-06:00,api-67676d5bf5-vdg7m,Running,True,no
+2026-11-26T07:10:59.115-06:00,esquema-m4sx8,Succeeded,False,no
+2026-11-26T07:10:59.118-06:00,postgres-0,Running,True,no
+2026-11-26T07:10:59.120-06:00,procesador-6d48fdcb8f-2h86p,Running,True,no
+2026-11-26T07:10:59.121-06:00,procesador-6d48fdcb8f-7t6qp,Running,True,no
+2026-11-26T07:10:59.123-06:00,procesador-6d48fdcb8f-pr72g,Running,True,no

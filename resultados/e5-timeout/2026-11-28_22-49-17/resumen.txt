@@ -1,0 +1,46 @@
+
+Medición: 60 s con 45 VUs (calentamiento de 15 s fuera)
+  duración efectiva: 60.0 s
+  solicitudes: 2037 (34.0/s sobre la duración efectiva)
+  errores: 36.52 % (409 no cuenta)
+  latencia global: p50 991.6 ms, p95 1000.9 ms
+  crear      p50 905.0 ms, p95 1000.9 ms
+  pedir      p50 995.0 ms, p95 1000.9 ms
+  plantarse  p50 993.0 ms, p95 1000.9 ms
+Toda la prueba (calentamiento incluido):
+  partidas terminadas 678, abandonadas 28
+  409 0, reintentos 989, agotadas 28, errores del script 0, pedir dobles 0
+CPU durante la medición (milicores; % de periodos frenados por el límite):
+  api-c9ff8f65b-wx7vl                100 m    0.0 %
+  postgres-0                          35 m    0.0 %
+  procesador-5fc79cb658-b56fn         99 m   99.5 %
+Temperatura máxima de la CPU: 43 °C
+   N1      706  Partidas
+   N2      691  Partidas terminadas
+   N3     3779  Cartas
+   N4     1657  Solicitudes
+   R1        0  Carta única: cartas repetidas en una partida
+   R2        0  Clave única: claves aplicadas más de una vez
+   R3        0  Fin con resultado: terminada sin resultado o al revés
+   R4        0  Valores válidos: estado, resultado, dueño, carta u operación inválidos
+   R5        0  Cartas según el mazo: no coinciden con mazo[orden] o con pos_mazo
+   R6        0  Cartas según las acciones: cartas del jugador distintas de 2 + pedir
+   R7        0  Sin cartas tras terminar: cartas o acciones después de 21, pasarse o plantarse
+   R8        0  Resultado correcto: distinto del que calcula calcular_resultado
+   A1        0  terminada_en no coincide con el estado (R3 no lo vigila)
+   A2        0  Crupier que jugó cuando no debía, de más o de menos
+   A3        0  Estado que no corresponde a las cartas y acciones
+   A4        0  Versión distinta de 1 + acciones aplicadas
+   P1        0  Operaciones perdidas: k6 recibió 2xx y la clave no está en la BD
+   D1        0  Partidas creadas de más (sin solicitud de crear)
+   D2        0  Cartas del jugador de más (exceso de R6)
+   D         0  Operaciones duplicadas: D1 + D2
+   S1       28  Aplicadas sin confirmar: sin 2xx tras los reintentos, pero en la BD
+   S2        0  Respondidas 409 aunque se aplicaron (control, H6)
+   S3        0  Claves en la BD que k6 no registró (registro incompleto)
+   I1     1657  Acciones registradas por k6
+   I2      851  Acciones con reintento
+   I3        0  Fallidas y no aplicadas (sin efecto en la BD)
+   I4        0  Claves repetidas en el registro de k6 (error del script)
+
+Violaciones de integridad (R1-R8, A1-A4, P1, D1): 0

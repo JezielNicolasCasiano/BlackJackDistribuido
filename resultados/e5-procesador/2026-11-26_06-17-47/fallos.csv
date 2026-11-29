@@ -1,0 +1,2 @@
+marca_fallo,objetivo,modo,pods_afectados,replicas,segundos_hasta_listo,segundos_hasta_bd
+2026-11-26T06:19:08.658-06:00,procesador,reinicio,todos (3),3,29.32,

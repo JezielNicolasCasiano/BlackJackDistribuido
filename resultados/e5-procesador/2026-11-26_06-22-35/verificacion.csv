@@ -1,0 +1,28 @@
+grupo,revision,descripcion,valor
+datos,N1,Partidas,1490
+datos,N2,Partidas terminadas,1490
+datos,N3,Cartas,8076
+datos,N4,Solicitudes,3599
+reglas,R1,Carta única: cartas repetidas en una partida,0
+reglas,R2,Clave única: claves aplicadas más de una vez,0
+reglas,R3,Fin con resultado: terminada sin resultado o al revés,0
+reglas,R4,"Valores válidos: estado, resultado, dueño, carta u operación inválidos",0
+reglas,R5,Cartas según el mazo: no coinciden con mazo[orden] o con pos_mazo,0
+reglas,R6,Cartas según las acciones: cartas del jugador distintas de 2 + pedir,0
+reglas,R7,"Sin cartas tras terminar: cartas o acciones después de 21, pasarse o plantarse",0
+reglas,R8,Resultado correcto: distinto del que calcula calcular_resultado,0
+adicionales,A1,terminada_en no coincide con el estado (R3 no lo vigila),0
+adicionales,A2,"Crupier que jugó cuando no debía, de más o de menos",0
+adicionales,A3,Estado que no corresponde a las cartas y acciones,0
+adicionales,A4,Versión distinta de 1 + acciones aplicadas,0
+k6,P1,Operaciones perdidas: k6 recibió 2xx y la clave no está en la BD,0
+k6,D1,Partidas creadas de más (sin solicitud de crear),0
+k6,D2,Cartas del jugador de más (exceso de R6),0
+k6,D,Operaciones duplicadas: D1 + D2,0
+k6,S1,"Aplicadas sin confirmar: sin 2xx tras los reintentos, pero en la BD",0
+k6,S2,"Respondidas 409 aunque se aplicaron (control, H6)",0
+k6,S3,Claves en la BD que k6 no registró (registro incompleto),0
+k6,I1,Acciones registradas por k6,3599
+k6,I2,Acciones con reintento,0
+k6,I3,Fallidas y no aplicadas (sin efecto en la BD),0
+k6,I4,Claves repetidas en el registro de k6 (error del script),0

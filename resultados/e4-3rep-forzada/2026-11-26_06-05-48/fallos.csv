@@ -1,0 +1,2 @@
+marca_fallo,objetivo,modo,pods_afectados,replicas,segundos_hasta_listo,segundos_hasta_bd
+2026-11-26T06:07:09.094-06:00,procesador,forzada,procesador-7576864856-rdm6c,3,8.44,

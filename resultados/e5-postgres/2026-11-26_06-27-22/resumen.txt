@@ -1,0 +1,12 @@
+
+Medición: 120 s con 8 VUs (calentamiento de 15 s fuera)
+  duración efectiva: 4.3 s (corrida cortada antes de tiempo)
+  solicitudes: 110 (25.9/s sobre la duración efectiva)
+  errores: 0.00 % (409 no cuenta)
+  latencia global: p50 6.4 ms, p95 8.7 ms
+  crear      p50 5.9 ms, p95 7.6 ms
+  pedir      p50 6.7 ms, p95 9.5 ms
+  plantarse  p50 6.7 ms, p95 8.7 ms
+Toda la prueba (calentamiento incluido):
+  partidas terminadas 213, abandonadas 0
+  409 0, reintentos 0, agotadas 0, errores del script 0, pedir dobles 0

@@ -1,0 +1,6 @@
+marca_tiempo,pod,fase,listo,en_eliminacion
+2026-11-26T05:18:35.723-06:00,api-67676d5bf5-vdg7m,Running,True,no
+2026-11-26T05:18:35.725-06:00,esquema-z9z4d,Succeeded,False,no
+2026-11-26T05:18:35.727-06:00,postgres-0,Running,True,no
+2026-11-26T05:18:35.728-06:00,procesador-7576864856-dhstb,Running,True,no
+2026-11-26T05:18:35.730-06:00,procesador-7576864856-q8l9l,Running,True,no

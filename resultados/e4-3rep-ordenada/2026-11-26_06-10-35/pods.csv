@@ -1,0 +1,17 @@
+marca_tiempo,pod,fase,listo,en_eliminacion
+2026-11-26T06:10:40.360-06:00,api-67676d5bf5-vdg7m,Running,True,no
+2026-11-26T06:10:40.362-06:00,esquema-z9z4d,Succeeded,False,no
+2026-11-26T06:10:40.363-06:00,postgres-0,Running,True,no
+2026-11-26T06:10:40.365-06:00,procesador-7576864856-qmckr,Running,True,no
+2026-11-26T06:10:40.366-06:00,procesador-7576864856-vxjhr,Running,True,no
+2026-11-26T06:10:40.368-06:00,procesador-7576864856-xvvz6,Running,True,no
+2026-11-26T06:11:56.132-06:00,procesador-7576864856-qmckr,Running,True,sí
+2026-11-26T06:11:56.143-06:00,procesador-7576864856-b8h4r,Pending,False,no
+2026-11-26T06:11:56.145-06:00,procesador-7576864856-qmckr,Running,True,sí
+2026-11-26T06:11:56.148-06:00,procesador-7576864856-b8h4r,Pending,False,no
+2026-11-26T06:11:56.160-06:00,procesador-7576864856-b8h4r,Pending,False,no
+2026-11-26T06:11:57.793-06:00,procesador-7576864856-b8h4r,Running,False,no
+2026-11-26T06:12:02.409-06:00,procesador-7576864856-qmckr,Succeeded,False,sí
+2026-11-26T06:12:02.851-06:00,procesador-7576864856-qmckr,Succeeded,False,sí
+2026-11-26T06:12:02.855-06:00,procesador-7576864856-qmckr,Succeeded,False,sí
+2026-11-26T06:12:04.816-06:00,procesador-7576864856-b8h4r,Running,True,no

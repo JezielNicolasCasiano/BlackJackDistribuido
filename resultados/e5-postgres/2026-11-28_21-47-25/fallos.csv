@@ -1,0 +1,2 @@
+marca_fallo,objetivo,modo,pods_afectados,replicas,segundos_hasta_listo,segundos_hasta_bd
+2026-11-28T21:48:47.146-06:00,postgres,forzada,postgres-0,1,2.03,2.22

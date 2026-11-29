@@ -1,0 +1,2 @@
+marca_fallo,objetivo,modo,pods_afectados,replicas,segundos_hasta_listo,segundos_hasta_bd
+2026-11-26T05:57:33.854-06:00,procesador,forzada,procesador-7576864856-krfqd,3,10.32,

@@ -1,0 +1,2 @@
+marca_fallo,objetivo,modo,pods_afectados,replicas,segundos_hasta_listo,segundos_hasta_bd
+2026-11-26T06:11:56.033-06:00,procesador,ordenada,procesador-7576864856-qmckr,3,8.91,

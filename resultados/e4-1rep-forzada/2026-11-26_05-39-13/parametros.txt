@@ -1,0 +1,16 @@
+prueba: e4-1rep-forzada
+argumentos: PAUSA_S=0.5 CALENTAMIENTO_S=15 VUS=8 DURACION_S=120 FALLO=procesador forzada FALLO_S=60
+idempotencia: on
+replicas_procesador: 1
+valores: VUS=8 DURACION_S=120 CALENTAMIENTO_S=15 PAUSA_S=0.5 CONCURRENTES=0 INTENTOS=3 ESPERA_S=0.5 TIMEOUT=8s 
+fallo: procesador forzada a los 60 s de medición
+temp_inicio_c: 60
+temp_maxima_c: 90
+recursos_api: requests cpu=250m memoria=128Mi; limits cpu=500m memoria=256Mi
+recursos_procesador: requests cpu=100m memoria=128Mi; limits cpu=100m memoria=256Mi
+imagen_api: blackjack-api:0.9
+imagen_procesador: blackjack-procesador:0.9
+commit: 63427f4-dirty
+api_keepalive: false
+imagen_k6: grafana/k6:2.4.0
+reinicios: api=0 procesador=0
